@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { EASE_OUT_EXPO } from "@/lib/animations";
 import SocialCards from "@/components/ui/card-fan-carousel";
-import Image from "next/image";
 
 // ─── 3 product cards ──────────────────────────────────────────────────────────
 
@@ -69,19 +68,11 @@ export function HeroSection() {
         Left column: z-index 20 — always renders ABOVE the fan cards
         Right column: z-index 10 — fan cards live here; they can bleed left
         but text stays on top thanks to z-index ordering.
+        
+        Mobile: Single column, carousel hidden
       */}
       <div
-        style={{
-          width: "100%",
-          maxWidth: "1400px",
-          margin: "0 auto",
-          padding: "0 clamp(1.5rem, 4vw, 4rem)",
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          alignItems: "center",
-          gap: "0",
-          position: "relative",
-        }}
+        className="grid grid-cols-1 lg:grid-cols-2 items-center gap-0 relative w-full max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16"
       >
 
         {/* ── LEFT: Copy (z-index 20 so it floats above any bleeding card) ── */}
@@ -101,27 +92,23 @@ export function HeroSection() {
   animate={{ opacity: 1, y: 0 }}
   transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
 >
-  <Image
-    src="/logo/proct-ai-logo.png"
-    alt="ProctAI"
-    width={75}
-    height={70}
-    className="object-contain"
-    priority
-  />
-
-  <span
-    style={{
-      fontFamily: "var(--font-jakarta)",
-      fontSize: "4rem",
-      fontWeight: 800,
-      letterSpacing: "-0.06em",
-      lineHeight: 1,
-      color: "#0F172A",
-    }}
-  >
-    Proct<span style={{ color: "#2563EB" }}>AI</span>
-  </span>
+  
+  {/* <span
+  style={{
+    fontFamily: "var(--font-jakarta)",
+    fontSize: "2.2rem",      // was 4rem
+    fontWeight: 700,
+    letterSpacing: "-0.04em",
+    lineHeight: 1.1,
+    color: "#334155",
+    display: "block",
+    marginBottom: "24px",
+  }}
+>
+  Smarter Exams.
+  <br />
+  Better Outcomes.
+</span> */}
 </motion.div>
 
 {/* Headline */}
@@ -143,11 +130,15 @@ export function HeroSection() {
     ease: EASE_OUT_EXPO,
   }}
 >
+ <h1 className="hero-title">
   Secure Online
   <br />
   Assessments
   <br />
-  Powered by <span style={{ color: "#2563EB" }}>AI</span>
+  <span className="powered">Powered</span>
+  <span className="by">by</span>{" "}
+  <span className="ai">AI</span>
+</h1>
 </motion.h1>
 
           {/* Body */}
@@ -227,8 +218,9 @@ export function HeroSection() {
         </div>
 
         {/* ── RIGHT: Fan carousel (z-index 10, overflow clipped at section) ── */}
+        {/* Hidden on mobile (< lg breakpoint), visible on desktop */}
         <motion.div
-          style={{ position: "relative", zIndex: 10 }}
+          className="hidden lg:block relative z-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.3 }}

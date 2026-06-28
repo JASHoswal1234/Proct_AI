@@ -2,7 +2,6 @@ import { Navbar } from "@/components/common/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { PlatformOverview } from "@/components/sections/PlatformOverview";
 import { ExperienceProctAI } from "@/components/sections/ExperienceProctAI";
-import { ProctoringStory } from "@/components/sections/ProctoringStory";
 import { BulkImport } from "@/components/sections/BulkImport";
 import { AssessmentTypes } from "@/components/sections/AssessmentTypes";
 import { AIEvaluation } from "@/components/sections/AIEvaluation";
@@ -27,8 +26,8 @@ export default function HomePage() {
       {/* S3 — Experience ProctAI: 3 rotated screenshots */}
       <ExperienceProctAI />
 
-      {/* S4 — AI Proctoring Story: Dark, pinned scroll, 7 states */}
-      <ProctoringStory />
+
+  
 
       {/* S5 — Bulk Import: Excel → questions pipeline */}
       <BulkImport />

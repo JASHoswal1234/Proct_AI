@@ -20,13 +20,13 @@ const MAX_VISIBLE = 7;
 const HALF = 3;
 
 const FAN_POSITIONS = [
-  { rot: -21, scale: 0.7756, x: -30, y: 7.3, zIndex: 1 },
-  { rot: -14, scale: 0.8498, x: -22, y: 4.0, zIndex: 2 },
-  { rot: -7,  scale: 0.9346, x: -11, y: 1.3, zIndex: 3 },
-  { rot: 0,   scale: 1.0,    x: 0,   y: 0.0, zIndex: 10 },
-  { rot: 7,   scale: 0.9346, x: 11,  y: 1.3, zIndex: 3 },
-  { rot: 14,  scale: 0.8498, x: 22,  y: 4.0, zIndex: 2 },
-  { rot: 21,  scale: 0.7756, x: 30,  y: 7.3, zIndex: 1 },
+  { rot: -18, scale: 0.82, x: -24, y: 0, zIndex: 1 },
+  { rot: -12, scale: 0.88, x: -16, y: 0, zIndex: 2 },
+  { rot: -6,  scale: 0.94, x: -8,  y: 0, zIndex: 3 },
+  { rot: 0,   scale: 1.0,  x: 0,   y: 0, zIndex: 10 },
+  { rot: 6,   scale: 0.94, x: 8,   y: 0, zIndex: 3 },
+  { rot: 12,  scale: 0.88, x: 16,  y: 0, zIndex: 2 },
+  { rot: 18,  scale: 0.82, x: 24,  y: 0, zIndex: 1 },
 ];
 
 function getResponsiveMultiplier(width: number) {
@@ -56,10 +56,10 @@ function getSlotConfig(totalCards: number, slot: number) {
   const distance = totalCards > 1 ? (slot - center) / center : 0;
   const absDistance = Math.abs(distance);
   return {
-    rot: distance * 21,
-    scale: 1.0 - 0.2244 * absDistance * absDistance,
-    x: distance * 30,
-    y: absDistance * absDistance * 7.3,
+    rot: distance * 18,
+    scale: 1.0 - 0.18 * absDistance,
+    x: distance * 24,
+    y: 0,
     zIndex: 10 - Math.abs(slot - center),
   };
 }
@@ -176,7 +176,6 @@ export default function SocialCards({ cards, spreadMultiplier = 1 }: SocialCards
       const mult = getResponsiveMultiplier(window.innerWidth) * spreadMultiplier;
       const hM = getHeightMultiplier(window.innerWidth);
 
-
       visibleEntries.forEach(({ el, slot }) => {
         const base = config(slot);
         let targetX = base.x * mult;
@@ -187,25 +186,18 @@ export default function SocialCards({ cards, spreadMultiplier = 1 }: SocialCards
 
         if (hoveredSlot !== null) {
           const distance = Math.abs(slot - hoveredSlot);
-          delay = distance * 0.02;
+          delay = distance * 0.03;
 
           if (slot === hoveredSlot) {
-            targetY -= 2.5 * hM;
-            targetScale *= 1.08;
+            targetY -= 1.8 * hM;
+            targetScale *= 1.05;
           } else {
-            const normalized = centerSlot > 0 ? (slot - centerSlot) / centerSlot : 0;
-            const pushStrength = 8 * (1 - Math.abs(normalized)) * (1 + 0.2 * Math.max(0, 3 - distance));
-
+            const pushStrength = 8 * mult;
             if (slot < hoveredSlot) {
-              targetX -= pushStrength * mult;
-              targetRot -= 3 / (distance + 1);
+              targetX -= pushStrength;
             } else {
-              targetX += pushStrength * mult;
-              targetRot += 3 / (distance + 1);
+              targetX += pushStrength;
             }
-
-            if (slot === visibleEntries.length - 1 && hoveredSlot < centerSlot) targetY -= 1 * hM;
-            if (slot === 0 && hoveredSlot > centerSlot) targetY -= 1 * hM;
           }
         } else {
           delay = Math.abs(slot - centerSlot) * 0.02;
@@ -213,9 +205,9 @@ export default function SocialCards({ cards, spreadMultiplier = 1 }: SocialCards
 
         gsap.to(el, {
           x: `${targetX}rem`, y: `${targetY}rem`, rotation: targetRot, scale: targetScale,
-          duration: 0.5, delay, ease: "elastic.out(1,.75)", overwrite: "auto",
+          duration: 0.45, delay, ease: "power2.out", overwrite: "auto",
         });
-        gsap.set(el, { zIndex: base.zIndex });
+        gsap.set(el, { zIndex: hoveredSlot === slot ? 20 : base.zIndex });
       });
     };
 
@@ -261,9 +253,12 @@ export default function SocialCards({ cards, spreadMultiplier = 1 }: SocialCards
         <div ref={containerRef} className="fan-layout flex relative justify-center items-center w-full max-w-[80rem]">
           {cards.map((card, index) => {
             const image = (
-              <div className="relative w-full h-full overflow-hidden">
-                <img src={card.imgUrl} loading="lazy" alt={card.alt || `Card ${index}`} className="absolute inset-0 w-full h-full object-cover z-10" />
-              </div>
+              <img
+                src={card.imgUrl}
+                loading="lazy"
+                alt={card.alt}
+                className="w-full h-full object-cover object-center rounded-[inherit]"
+              />
             );
             return card.linkUrl ? (
               <a key={index} href={card.linkUrl} target={card.linkUrl.startsWith("http") ? "_blank" : "_self"} rel="noopener noreferrer" className="fan-card block cursor-pointer">{image}</a>

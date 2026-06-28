@@ -182,6 +182,28 @@ body {
   color: var(--color-navy);
 }
 
+.hero-powered {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 800;
+}
+
+.powered {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 600;
+  margin-right: 0.29em;   /* Increase this to 0.22em if needed */
+}
+
+.by {
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.ai {
+  font-weight: 800;
+  color: #2563EB;
+}
 /* ─── Section Label / Pill ────────────────────────────────────────────────── */
 .section-label {
   display: inline-flex;
@@ -378,41 +400,64 @@ body {
 
 .fan-layout {
   /* Height reserves space so absolute-positioned GSAP cards don't collapse   */
-  height: 22rem;   /* xs */
+  height: 16rem;   /* xs */
 }
-@media (min-width: 480px)  { .fan-layout { height: 26rem; } }
-@media (min-width: 640px)  { .fan-layout { height: 28rem; } }
-@media (min-width: 768px)  { .fan-layout { height: 34rem; } }
-@media (min-width: 1024px) { .fan-layout { height: 38rem; } }
+@media (min-width: 480px)  { .fan-layout { height: 19rem; } }
+@media (min-width: 640px)  { .fan-layout { height: 21rem; } }
+@media (min-width: 768px)  { .fan-layout { height: 24rem; } }
+@media (min-width: 1024px) { .fan-layout { height: 28rem; } }
 
 .fan-card {
-  /* Portrait card: 2:3 ratio, premium white surface                          */
   position: absolute;
-  width: 10rem;
-  height: 15rem;
-  border-radius: 16px;
-  overflow: hidden;
+
+  width: 14rem;
+  aspect-ratio: 4 / 5;
+
   background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.06);
-  box-shadow:
-    0 10px 30px rgba(15, 23, 42, 0.07),
-    0 30px 60px rgba(15, 23, 42, 0.05);
+  border: 2px solid rgba(30, 58, 138, 0.15);
+  border-radius: 0;
+
+  overflow: hidden;
+
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.12), 
+              0 8px 24px rgba(15, 23, 42, 0.06);
+
   cursor: pointer;
   will-change: transform;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
 
+.fan-card:hover {
+  border-color: rgba(37, 99, 235, 0.6);
+  box-shadow: 0 24px 70px rgba(37, 99, 235, 0.15), 
+              0 10px 30px rgba(37, 99, 235, 0.1);
+}
+
+.fan-card:nth-child(1) {
+  border-color: rgba(37, 99, 235, 0.2);
+}
+
+.fan-card:nth-child(2) {
+  border-color: rgba(30, 58, 138, 0.25);
+}
+
+.fan-card:nth-child(3) {
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
 @media (min-width: 480px) {
-  .fan-card { width: 11.5rem; height: 17.25rem; }
+  .fan-card { width: 10.5rem; }
 }
 @media (min-width: 640px) {
-  .fan-card { width: 12.5rem; height: 18.75rem; border-radius: 18px; }
+  .fan-card { width: 11.5rem; border-radius: 18px; }
 }
 @media (min-width: 768px) {
-  .fan-card { width: 14rem; height: 21rem; border-radius: 20px; }
+  .fan-card { width: 13rem; border-radius: 20px; }
 }
 @media (min-width: 1024px) {
-  .fan-card { width: 15.5rem; height: 23.25rem; border-radius: 22px; }
+  .fan-card { width: 15rem; border-radius: 22px; }
 }
 

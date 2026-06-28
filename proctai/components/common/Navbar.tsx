@@ -41,9 +41,29 @@ export function Navbar() {
       >
         <div className="container-wide flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" aria-label="ProctAI Home">
-            <Logo />
-          </Link>
+          <Link
+  href="/"
+  aria-label="ProctAI Home"
+  style={{
+    display: "flex",
+    alignItems: "center",
+    gap: "12px",
+    textDecoration: "none",
+  }}
+>
+  <Logo />
+
+  <span
+    style={{
+      fontSize: "36px",
+      fontWeight: 800,
+      color: "#111827",
+      letterSpacing: "-1px",
+    }}
+  >
+    Proct<span style={{ color: "#2563EB" }}>AI</span>
+  </span>
+</Link>
 
           {/* Desktop Nav */}
           <nav

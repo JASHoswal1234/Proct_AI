@@ -162,7 +162,6 @@ export function ContactSection() {
             >
               {[
                 { icon: Clock, label: "Response within 24 hours" },
-                { icon: Shield, label: "No spam. Your data is safe." },
               ].map((item) => {
                 const Icon = item.icon;
                 return (
@@ -194,10 +193,10 @@ export function ContactSection() {
                 Or reach us directly
               </p>
               <a
-                href="mailto:hello@proctai.in"
+                href="mailto:adminproctai@gmail.com"
                 className="text-[#2563EB] font-semibold text-sm hover:underline"
               >
-                hello@proctai.in
+                adminproctai@gmail.com
               </a>
             </motion.div>
           </div>

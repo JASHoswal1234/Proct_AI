@@ -69,7 +69,7 @@ export function WhyProctAI() {
         <div className="max-w-[950px] mx-auto">
           {/* Header */}
           <motion.div
-            className="grid grid-cols-[1fr_auto_1fr] gap-5 mb-6 px-4"
+            className="grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] gap-3 md:gap-5 mb-6 px-2 md:px-4"
             initial={{ opacity: 0, y: 16 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{
@@ -78,29 +78,29 @@ export function WhyProctAI() {
             }}
           >
             <div className="text-center">
-              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#94A3B8]">
-                Traditional Assessment Platform
+              <span className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.15em] md:tracking-[0.25em] text-[#94A3B8]">
+                Traditional Platform
               </span>
             </div>
 
-            <div className="w-10" />
+            <div className="hidden md:block w-10" />
 
             <div className="text-center">
-              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#2563EB]">
+              <span className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.15em] md:tracking-[0.25em] text-[#2563EB]">
                 With ProctAI
               </span>
             </div>
           </motion.div>
 
           {/* Rows */}
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3 md:gap-4">
             {COMPARISON_ROWS.map((row, i) => {
               const Icon = row.icon;
 
               return (
                 <motion.div
                   key={i}
-                  className="grid grid-cols-[1fr_auto_1fr] gap-5 items-center"
+                  className="grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] gap-3 md:gap-5 items-center"
                   initial={{
                     opacity: 0,
                     y: 24,
@@ -127,7 +127,7 @@ export function WhyProctAI() {
                     transition={{
                       duration: 0.2,
                     }}
-                    className="flex items-center justify-between px-6 py-5 rounded-2xl"
+                    className="flex items-center justify-between px-3 md:px-6 py-4 md:py-5 rounded-xl md:rounded-2xl"
                     style={{
                       background: "#F8FAFC",
                       border: "1px solid #E2E8F0",
@@ -135,20 +135,20 @@ export function WhyProctAI() {
                         "0 1px 2px rgba(15,23,42,0.03), 0 8px 24px rgba(15,23,42,0.04)",
                     }}
                   >
-                    <span className="text-[15px] font-medium text-[#475569]">
+                    <span className="text-xs md:text-[15px] font-medium text-[#475569] leading-tight">
                       {row.traditional}
                     </span>
 
                     <X
-                      size={16}
+                      size={14}
                       strokeWidth={2}
-                      className="text-[#94A3B8]"
+                      className="text-[#94A3B8] flex-shrink-0 ml-2"
                     />
                   </motion.div>
 
-                  {/* Center Icon */}
+                  {/* Center Icon - Hidden on mobile */}
                   <div
-                    className="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0"
+                    className="hidden md:flex w-11 h-11 rounded-2xl items-center justify-center flex-shrink-0"
                     style={{
                       background: "#FFFFFF",
                       border: "1px solid #E2E8F0",
@@ -171,7 +171,7 @@ export function WhyProctAI() {
                     transition={{
                       duration: 0.2,
                     }}
-                    className="flex items-center justify-between px-6 py-5 rounded-2xl"
+                    className="flex items-center justify-between px-3 md:px-6 py-4 md:py-5 rounded-xl md:rounded-2xl"
                     style={{
                       background: "#EFF6FF",
                       border: "1px solid #BFDBFE",
@@ -180,7 +180,7 @@ export function WhyProctAI() {
                     }}
                   >
                     <span
-                      className="text-[15px] font-semibold"
+                      className="text-xs md:text-[15px] font-semibold leading-tight"
                       style={{
                         color: "#1E3A8A",
                       }}
@@ -189,9 +189,9 @@ export function WhyProctAI() {
                     </span>
 
                     <Check
-                      size={16}
+                      size={14}
                       strokeWidth={2.2}
-                      className="text-[#2563EB]"
+                      className="text-[#2563EB] flex-shrink-0 ml-2"
                     />
                   </motion.div>
                 </motion.div>
