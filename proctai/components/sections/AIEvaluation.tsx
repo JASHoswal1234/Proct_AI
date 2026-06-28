@@ -52,7 +52,7 @@ export function AIEvaluation() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2, ease: EASE_OUT_EXPO }}
             >
-              From submission to scored result — ProctAI's AI evaluation engine
+              From submission to scored result — ProctAI&apos;s AI evaluation engine
               processes every answer, generates feedback, and publishes results
               without any manual intervention.
             </motion.p>
