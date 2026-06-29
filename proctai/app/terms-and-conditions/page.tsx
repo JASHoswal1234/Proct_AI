@@ -4,6 +4,9 @@ import LegalContent from '@/components/legal/LegalContent';
 export const metadata: Metadata = {
   title: 'Terms and Conditions | ProctAI',
   description: "Read ProctAI's Terms and Conditions for using our online assessment platform.",
+  alternates: {
+    canonical: '/terms-and-conditions',
+  },
 };
 
 // Placeholder - Replace with actual Termly HTML export

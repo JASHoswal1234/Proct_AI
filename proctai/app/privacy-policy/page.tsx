@@ -4,6 +4,9 @@ import LegalContent from '@/components/legal/LegalContent';
 export const metadata: Metadata = {
   title: 'Privacy Policy | ProctAI',
   description: "Read ProctAI's Privacy Policy to understand how we collect, use and protect your information.",
+  alternates: {
+    canonical: '/privacy-policy',
+  },
 };
 
 const PRIVACY_POLICY_HTML = `

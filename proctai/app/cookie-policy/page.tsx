@@ -4,6 +4,9 @@ import LegalContent from '@/components/legal/LegalContent';
 export const metadata: Metadata = {
   title: 'Cookie Policy | ProctAI',
   description: "Read ProctAI's Cookie Policy to understand how we use cookies and similar tracking technologies.",
+  alternates: {
+    canonical: '/cookie-policy',
+  },
 };
 
 // Placeholder - Replace with actual cookie policy HTML export
