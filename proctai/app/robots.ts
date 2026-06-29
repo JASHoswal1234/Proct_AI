@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/_next/"],
       },
     ],
-    sitemap: "https://proctai.in/sitemap.xml",
-    host: "https://proctai.in",
+    sitemap: "https://www.proctai.in/sitemap.xml",
+    host: "https://www.proctai.in",
   };
 }

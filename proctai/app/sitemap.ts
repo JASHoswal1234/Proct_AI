@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://proctai.in";
+  const baseUrl = "https://www.proctai.in";
 
   return [
     {

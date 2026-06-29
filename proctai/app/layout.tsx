@@ -29,7 +29,7 @@ const jakarta = Plus_Jakarta_Sans({
 // ─── Metadata ─────────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://proctai.in"),
+  metadataBase: new URL("https://www.proctai.in"),
   title: {
     default: "ProctAI — AI-Powered Online Examination & Proctoring Platform",
     template: "%s | ProctAI",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     "MCQ test platform",
     "analytics dashboard",
   ],
-  authors: [{ name: "ProctAI", url: "https://proctai.in" }],
+  authors: [{ name: "ProctAI", url: "https://www.proctai.in" }],
   creator: "ProctAI",
   publisher: "ProctAI",
   robots: {
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://proctai.in",
+    url: "https://www.proctai.in",
     siteName: "ProctAI",
     title: "ProctAI — AI-Powered Online Examination & Proctoring Platform",
     description:
@@ -88,7 +88,7 @@ export const metadata: Metadata = {
     creator: "@proctai",
   },
   alternates: {
-    canonical: "https://proctai.in",
+    canonical: "https://www.proctai.in",
   },
   icons: {
     icon: [
@@ -125,7 +125,7 @@ const structuredData = {
   applicationCategory: "EducationalApplication",
   description:
     "AI-powered online examination and proctoring platform for coaching institutes, colleges, and universities.",
-  url: "https://proctai.in",
+  url: "https://www.proctai.in",
   operatingSystem: "Web",
   offers: {
     "@type": "Offer",
@@ -135,8 +135,8 @@ const structuredData = {
   creator: {
     "@type": "Organization",
     name: "ProctAI",
-    url: "https://proctai.in",
-    email: "hello@proctai.in",
+    url: "https://www.proctai.in",
+    email: "adminproctai@gmail.com",
   },
   featureList: [
     "AI Proctoring",
