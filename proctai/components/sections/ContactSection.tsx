@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { contactFormSchema, type ContactFormValues } from "@/lib/validations";
 import { submitContactForm } from "@/actions/contact";
 import { EASE_OUT_EXPO } from "@/lib/animations";
-import { CheckCircle2, AlertCircle, Loader2, Shield, Clock } from "lucide-react";
+import { CheckCircle2, AlertCircle, Loader2, Clock } from "lucide-react";
 
 // ─── Form Field ───────────────────────────────────────────────────────────────
 

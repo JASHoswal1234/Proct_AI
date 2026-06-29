@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 interface LegalContentProps {
   htmlContent: string;
   title: string;
@@ -10,7 +12,7 @@ export default function LegalContent({ htmlContent, title, lastUpdated }: LegalC
       <div className="max-w-[900px] mx-auto">
         {/* Breadcrumb */}
         <nav className="mb-8 text-sm text-[#64748B]">
-          <a href="/" className="hover:text-[#1E3A8A] transition-colors">Home</a>
+          <Link href="/" className="hover:text-[#1E3A8A] transition-colors">Home</Link>
           <span className="mx-2">/</span>
           <span className="text-[#0F172A]">{title}</span>
         </nav>

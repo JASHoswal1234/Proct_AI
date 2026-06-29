@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import { motion, useInView, useMotionValue, useSpring, animate } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { ANALYTICS_METRICS } from "@/constants/content";
 import { EASE_OUT_EXPO } from "@/lib/animations";
 import { TrendingUp, AlertTriangle, Users, Trophy } from "lucide-react";

@@ -16,10 +16,11 @@ import {
 
 // ─── AI Monitoring Dashboard (Right Side) ─────────────────────────────────────
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function MonitoringDashboard({ stateIndex }: { stateIndex: number }) {
   const state = PROCTORING_STATES[stateIndex];
   const isTerminated = state.showTerminated;
-  const isOk = state.severity === "none";
+
 
   // Violation log — accumulates entries up to the current state
   const violationLog = PROCTORING_STATES.slice(0, stateIndex + 1)

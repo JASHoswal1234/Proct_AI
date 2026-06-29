@@ -180,7 +180,7 @@ export default function SocialCards({ cards, spreadMultiplier = 1 }: SocialCards
         const base = config(slot);
         let targetX = base.x * mult;
         let targetY = base.y * hM;
-        let targetRot = base.rot;
+        const targetRot = base.rot;
         let targetScale = base.scale;
         let delay = 0;
 
