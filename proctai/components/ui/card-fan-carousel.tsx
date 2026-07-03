@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 
 export interface CardItem {
@@ -253,10 +254,13 @@ export default function SocialCards({ cards, spreadMultiplier = 1 }: SocialCards
         <div ref={containerRef} className="fan-layout flex relative justify-center items-center w-full max-w-[80rem]">
           {cards.map((card, index) => {
             const image = (
-              <img
+              <Image
                 src={card.imgUrl}
-                loading="lazy"
-                alt={card.alt}
+                alt={card.alt || ""}
+                width={400}
+                height={533}
+                loading={index === 2 ? undefined : "lazy"}
+                priority={index === 2}
                 className="w-full h-full object-cover object-center rounded-[inherit]"
               />
             );

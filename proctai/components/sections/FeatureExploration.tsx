@@ -151,7 +151,8 @@ export function FeatureExploration() {
                   alt="ProctAI Dashboard"
                   fill
                   className="object-contain"
-                  quality={90}
+                  loading="lazy"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                 />
               </div>
             </div>

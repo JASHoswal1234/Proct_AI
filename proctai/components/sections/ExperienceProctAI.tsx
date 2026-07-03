@@ -104,8 +104,8 @@ export function ExperienceProctAI() {
                       alt={screenshot.title}
                       fill
                       className="object-contain"
-                      quality={90}
-                      priority={index === 1}
+                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 340px"
                     />
                   </div>
                 </div>

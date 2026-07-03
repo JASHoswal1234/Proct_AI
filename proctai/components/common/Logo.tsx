@@ -20,6 +20,7 @@ export function Logo({
         width={50}
         height={50}
         className="object-contain"
+        style={{ width: 50, height: 50 }}
         priority
       />
 

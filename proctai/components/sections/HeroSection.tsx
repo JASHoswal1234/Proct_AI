@@ -113,6 +113,7 @@ export function HeroSection() {
 
 {/* Headline */}
 <motion.h1
+  className="hero-title"
   style={{
     fontFamily: "var(--font-jakarta)",
     fontWeight: 800,
@@ -130,7 +131,6 @@ export function HeroSection() {
     ease: EASE_OUT_EXPO,
   }}
 >
- <h1 className="hero-title">
   Secure Online
   <br />
   Assessments
@@ -138,7 +138,6 @@ export function HeroSection() {
   <span className="powered">Powered</span>
   <span className="by">by</span>{" "}
   <span className="ai">AI</span>
-</h1>
 </motion.h1>
 
           {/* Body */}

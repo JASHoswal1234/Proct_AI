@@ -1,15 +1,18 @@
+import dynamic from "next/dynamic";
 import { Navbar } from "@/components/common/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { PlatformOverview } from "@/components/sections/PlatformOverview";
-import { ExperienceProctAI } from "@/components/sections/ExperienceProctAI";
-import { BulkImport } from "@/components/sections/BulkImport";
-import { AssessmentTypes } from "@/components/sections/AssessmentTypes";
-import { AIEvaluation } from "@/components/sections/AIEvaluation";
-import { FeatureExploration } from "@/components/sections/FeatureExploration";
-import { WhyProctAI } from "@/components/sections/WhyProctAI";
-import { FAQSection } from "@/components/sections/FAQSection";
-import { ContactSection } from "@/components/sections/ContactSection";
-import { FooterSection } from "@/components/sections/FooterSection";
+
+// Lazy load below-the-fold sections
+const ExperienceProctAI = dynamic(() => import("@/components/sections/ExperienceProctAI").then(mod => ({ default: mod.ExperienceProctAI })), { ssr: true });
+const BulkImport = dynamic(() => import("@/components/sections/BulkImport").then(mod => ({ default: mod.BulkImport })), { ssr: true });
+const AssessmentTypes = dynamic(() => import("@/components/sections/AssessmentTypes").then(mod => ({ default: mod.AssessmentTypes })), { ssr: true });
+const AIEvaluation = dynamic(() => import("@/components/sections/AIEvaluation").then(mod => ({ default: mod.AIEvaluation })), { ssr: true });
+const FeatureExploration = dynamic(() => import("@/components/sections/FeatureExploration").then(mod => ({ default: mod.FeatureExploration })), { ssr: true });
+const WhyProctAI = dynamic(() => import("@/components/sections/WhyProctAI").then(mod => ({ default: mod.WhyProctAI })), { ssr: true });
+const FAQSection = dynamic(() => import("@/components/sections/FAQSection").then(mod => ({ default: mod.FAQSection })), { ssr: true });
+const ContactSection = dynamic(() => import("@/components/sections/ContactSection").then(mod => ({ default: mod.ContactSection })), { ssr: true });
+const FooterSection = dynamic(() => import("@/components/sections/FooterSection").then(mod => ({ default: mod.FooterSection })), { ssr: true });
 
 export default function HomePage() {
   return (
@@ -25,8 +28,6 @@ export default function HomePage() {
 
       {/* S3 — Experience ProctAI: 3 rotated screenshots */}
       <ExperienceProctAI />
-
-
   
 
       {/* S5 — Bulk Import: Excel → questions pipeline */}
